@@ -2,12 +2,14 @@
 
 [Volver al inicio](../README.md) · [Revisar el catálogo](contenido.md)
 
-## 1. Completar los dos destinatarios
+## 1. Configuración de los destinatarios
 
-- [ ] **WhatsApp del taller**, con prefijo internacional y solo dígitos. Para un teléfono español, escribe 34 seguido de las nueve cifras.
-- [ ] **Correo del taller** que recibirá los diagnósticos. Puede ser una dirección que el taller ya utilice.
+- [x] **WhatsApp del taller** confirmado e incluido en la entrega 0.1.1 con prefijo internacional.
+- [x] **Correo del taller** confirmado e incluido en la misma entrega.
 
-Copia [`.env.example`](../.env.example) en la misma carpeta que `package.json` y llama a la copia `.env.local`. Si ya existe, edita la copia existente. En Windows comprueba que no se haya añadido la extensión `.txt`. Rellena el texto a la derecha de cada signo igual.
+La demo y la web estática del paquete `SmartEgo-Entrega.zip` ya tienen los dos destinos. Si vas a compilar de nuevo, configúralos antes. El archivo `.env.local` queda fuera del repositorio y del paquete. Sin esas variables, el cliente tendrá que añadir el destinatario manualmente.
+
+Copia [`.env.example`](../.env.example) en la misma carpeta que `package.json` y llama a la copia `.env.local`. Si ya existe, edita la copia existente. En Windows comprueba que no se haya añadido la extensión `.txt`. Rellena el texto a la derecha de cada signo igual. Para un teléfono español, escribe 34 seguido de las nueve cifras, sin espacios ni signo más.
 
 ```dotenv
 VITE_WORKSHOP_WHATSAPP=
@@ -41,6 +43,7 @@ La web usa enlaces `wa.me` y `mailto:`. El cliente envía desde su aplicación. 
 
 ## 3. Revisar antes de abrir a clientes
 
+- [ ] Confirmar la recepción de una solicitud de prueba en el WhatsApp y el correo del taller.
 - [ ] Validar el [catálogo, los importes mínimos y el plazo de 24–48 h](contenido.md).
 - [ ] Concretar cobertura y duración de la garantía, condiciones del diagnóstico, dirección, horario y envíos.
 - [ ] Revisar con el titular los textos legales y de privacidad e incorporarlos a la web.

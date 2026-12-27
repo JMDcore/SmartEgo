@@ -2,18 +2,18 @@
 
 Web de un taller de electrónica. Permite consultar servicios y precios orientativos, explorar el interior de un mando en 3D, probar los sticks y preparar una solicitud de diagnóstico por WhatsApp o correo.
 
-[Descargar la demo y el kit de marca](https://github.com/JMDcore/SmartEgo/releases/download/v0.1.0/SmartEgo-Entrega.zip) · [Puesta en marcha](docs/publicacion.md) · [Guía para trabajar con IA](AGENTS.md)
+[Descargar la demo, la web y el kit de marca](https://github.com/JMDcore/SmartEgo/releases/download/v0.1.1/SmartEgo-Entrega.zip) · [Puesta en marcha](docs/publicacion.md) · [Guía para trabajar con IA](AGENTS.md)
 
 ![Portada de SmartEgo con los puntos interactivos del mando](docs/portada.jpg)
 
 > **Para el taller.**
-> Faltan el **WhatsApp con prefijo internacional** y el **correo de destino**. La demo funciona sin ellos y pide elegir el destinatario. Antes de abrirla a clientes, completa la [lista de publicación](docs/publicacion.md).
+> La entrega 0.1.1 incluye los destinatarios de **WhatsApp y correo** en la demo y la web compilada. El cliente revisa y envía el mensaje desde su aplicación. Antes de abrir la web a clientes, completa la [lista de publicación](docs/publicacion.md).
 
 ## Ver la web sin instalar nada
 
-Descomprime el paquete de la versión 0.1.0 y abre `Demo/SmartEgo.html` en el navegador de un ordenador. La carpeta `Identidad-visual` incluye una [vista general](Identidad-visual/00-Vista-general.jpg). Abre `00-Guia.html` desde esa carpeta para encontrar los logos, las portadas, los avatares, las plantillas y la animación.
+Descomprime el paquete de la versión 0.1.1 y abre `Demo/SmartEgo.html` en el navegador de un ordenador. La carpeta `Identidad-visual` incluye una [vista general](Identidad-visual/00-Vista-general.jpg). Abre `00-Guia.html` desde esa carpeta para encontrar los logos, las portadas, los avatares, las plantillas y la animación.
 
-El paquete incluye una copia del código de esa versión. La rama `main` contiene los cambios más recientes. El ZIP de **Code → Download ZIP** incluye el código y los recursos. Para generar una demo de esa copia, usa `npm run demo`.
+El paquete incluye la web estática en `dist/` y el código de esa versión. **Code → Download ZIP** descarga solo los fuentes y recursos de la rama. Para volver a compilar desde cualquier copia, [configura primero los destinatarios](docs/publicacion.md) en `.env.local` y luego ejecuta `npm run build` o `npm run demo`.
 
 ## Trabajar con el proyecto
 

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { loadEnv } from 'vite'
 
 test('una sola guía acompaña al punto señalado con ratón o teclado', async ({page}) => {
   await page.goto('/')
@@ -156,9 +157,13 @@ test('se puede revisar, editar y copiar la solicitud con el formato de cada cana
   await expect(summary).toHaveValue(/Entrega: Envío postal/)
   const whatsapp = dialog.getByRole('link',{name:'WhatsApp'})
   const mail = dialog.getByRole('link',{name:'Correo electrónico'})
+  const env = loadEnv('production', process.cwd(), 'VITE_WORKSHOP_')
+  const phone = (env.VITE_WORKSHOP_WHATSAPP || '').replace(/\D/g, '')
+  const recipient = (env.VITE_WORKSHOP_EMAIL || '').trim()
   const verifyLinks = async () => {
     const url = new URL(await whatsapp.getAttribute('href') || '')
     expect(url.origin).toBe('https://wa.me')
+    expect(url.pathname).toBe('/' + phone)
     const text = url.searchParams.get('text')!
     expect(text).toContain('*Dispositivo:* Portátil\n*Entrega:* ')
     expect(text).toContain('\n\n*Descripción de la avería*\nPantalla al 50 % & sin imagen\n¿Cable USB-C + HDMI? #2')
@@ -166,6 +171,7 @@ test('se puede revisar, editar y copiar la solicitud con el formato de cada cana
     expect(text.replaceAll('*', '')).toBe(await summary.inputValue())
     const email = new URL(await mail.getAttribute('href') || '')
     expect(email.protocol).toBe('mailto:')
+    expect(decodeURIComponent(email.pathname)).toBe(recipient)
     expect(email.searchParams.get('subject')).toBe('Solicitud de diagnóstico · Portátil · Inés & José')
     expect(email.searchParams.get('body')).toBe((await summary.inputValue()).replace(/\n/g,'\r\n'))
   }
