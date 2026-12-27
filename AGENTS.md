@@ -1,6 +1,6 @@
 # Guía de mantenimiento de SmartEgo
 
-SmartEgo Reparaciones es una web en español de España para un taller de electrónica. Su objetivo es explicar los servicios y facilitar una solicitud de diagnóstico. Consulta [README.md](README.md) para arrancarla, [docs/contenido.md](docs/contenido.md) para las decisiones comerciales y [docs/publicacion.md](docs/publicacion.md) para comprobar la publicación.
+SmartEgo Reparaciones es una web en español de España para un taller de electrónica. Su objetivo es explicar los servicios y facilitar una solicitud de diagnóstico. Consulta [README.md](README.md) para arrancarla, [docs/contenido.md](docs/contenido.md) para las decisiones comerciales y [docs/publicacion.md](docs/publicacion.md) para desplegar la web desde el repositorio en un VPS o mini-PC.
 
 ## Cómo pedir un cambio a una IA
 
@@ -14,6 +14,7 @@ Por ejemplo, para actualizar tarifas, indica la familia, el dispositivo, la cant
 
 | Cambio | Archivos principales | Qué revisar |
 | --- | --- | --- |
+| Despliegue y actualizaciones | [docs/publicacion.md](docs/publicacion.md), [.env.example](.env.example) | Contactos antes de compilar, contenido de `dist/`, dominio y HTTPS |
 | Catálogo y tarifas | [src/content.ts](src/content.ts), [src/main.tsx](src/main.tsx) | Mínimo del grupo, panel abierto, opciones de dispositivo y selector en remoto |
 | Portada y navegación | [src/Hero.tsx](src/Hero.tsx), [src/styles.css](src/styles.css) | Encuadre, puntos, carrusel, navegación por teclado y anclas |
 | Marca y redes | [src/Brand.tsx](src/Brand.tsx), [src/BrandMark.tsx](src/BrandMark.tsx), [src/brand.css](src/brand.css), [src/SocialLinks.tsx](src/SocialLinks.tsx) | Cabecera, animación de entrada, pie y perfiles |
@@ -40,4 +41,4 @@ Por ejemplo, para actualizar tarifas, indica la familia, el dispositivo, la cant
 3. Para un cambio acotado, puedes ejecutar solo el archivo relevante, por ejemplo `npm test -- tests/location.spec.ts`. El resto de pruebas cubre el sitio, movimiento, modelos y drift. Al cambiar una regla comercial aprobada, actualiza sus pruebas y documentación.
 4. Si cambias la presentación, revisa 320, 390 y 1440 px. Comprueba el final de «Lo arreglamos.», los fundidos del carrusel, el título visible al abrir servicios, el formulario y los controles del visor.
 5. Con cambios en rutas o recursos, ejecuta `npm run demo` y abre el HTML sin conexión. Tras modificar contacto, usa también `npm run comprobar:contacto` y revisa los enlaces sin enviar solicitudes reales.
-6. Resume las comprobaciones realizadas y las limitaciones. Para cambios de cara al público, revisa la [lista de publicación](docs/publicacion.md).
+6. Resume las comprobaciones realizadas y las limitaciones. Para cambios de cara al público, revisa la [lista de publicación](docs/publicacion.md#5-comprobar-la-web).

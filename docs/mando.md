@@ -13,7 +13,7 @@ Con movimiento reducido, la vista inicial aparece despiezada. Si falta WebGL 2 s
 ## Comprobar la interfaz sin mando
 
 1. Desde el código, ejecuta `npm ci` y luego `node tests/compilar-simulador.mjs`.
-2. Abre `docs/Simulador-drift.html`. En el paquete de entrega también se encuentra en `Demo/`.
+2. Abre `docs/Simulador-drift.html`.
 3. Selecciona una señal de ejemplo y pulsa **Medir en reposo** cuando los puntos se detengan.
 
 El simulador usa entradas artificiales en un archivo aparte. Permite revisar la interfaz y los cálculos. La conexión física depende del dispositivo, del sistema y del navegador.
