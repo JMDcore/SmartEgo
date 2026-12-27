@@ -1,6 +1,6 @@
-import logo from '../Info-Reference/Logo/logo1.jpeg'
+import logo from './images/marca/logo1.jpeg'
 import { BrandMark } from './BrandMark'
-import seal from '../Info-Reference/Logo/logo2.jpeg'
+import seal from './images/marca/logo2.jpeg'
 import './brand.css'
 
 // Encuadre del símbolo de las tarjetas, sin las letras que lleva debajo.

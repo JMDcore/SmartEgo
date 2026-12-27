@@ -9,7 +9,6 @@ La portada y los servicios usan fotografías de terceros bajo la [licencia de Un
 | Interior de un portátil | `portatil.webp` | [Ritupon Baishya](https://unsplash.com/photos/0-3Pj0vXhQY) |
 | Consolas y mandos | `consola.webp` | [Amanz](https://unsplash.com/photos/uY6ZORCOCAM) |
 | Smartphones y iPhone | `pantalla.webp` | [Fotografia Lui Vlad](https://unsplash.com/photos/g8BkrK3gwwU) |
-| Mandos (foto de reserva) | `joysticks.webp` | [R (@rw4n)](https://unsplash.com/photos/RvcKxGDJsAU) |
 | Electrónica general | `ventilador.webp` | [maks_d](https://unsplash.com/photos/M7x8l9aSc7A) |
 | Interior de una torre de PC | `pc.webp` | [Đào Hiếu](https://unsplash.com/photos/ns-SfUrMUw4) |
 
@@ -25,7 +24,7 @@ Para las proporciones de la carcasa del módulo del joystick se tomaron como ref
 
 La placa, las pistas, el acabado de la goma y las distancias entre las piezas abiertas son ilustrativos. La animación sirve para explicar el mecanismo. Para identificar un recambio concreto hay que consultar su propia ficha técnica.
 
-La [cabecera](../src/Brand.tsx) combina el [símbolo de las tarjetas](../Info-Reference/Logo/logo1.jpeg) con el nombre en Archivo y la palabra «Reparaciones» en Manrope. El [sello circular original](../Info-Reference/Logo/logo2.jpeg) se conserva en el pie de página. Para compilar la web hay que mantener ambos archivos en `Info-Reference/Logo/`.
+La [cabecera](../src/Brand.tsx) combina el [símbolo de las tarjetas](../src/images/marca/logo1.jpeg) con el nombre en Archivo y la palabra «Reparaciones» en Manrope. El [sello circular original](../src/images/marca/logo2.jpeg) se conserva en el pie de página. Para compilar la web hay que mantener ambos archivos en `src/images/marca/`.
 
 La entrada de 1,2 segundos y el gesto al pasar el ratón usan las [piezas vectoriales](../src/BrandMark.tsx) de la variante B y [animaciones CSS](../src/brand.css). El logo vuelve al original de las tarjetas en reposo. La entrada se muestra una vez por sesión de pestaña al abrir la portada desde arriba. Se puede omitir con un toque, una tecla o desplazando la página. Ambas animaciones respetan la preferencia de movimiento reducido.
 

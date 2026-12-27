@@ -1,6 +1,6 @@
 # Servicios, textos y decisiones del taller
 
-[Volver al inicio](../README.md) · [Pendientes de publicación](publicacion.md)
+[Volver al inicio](../README.md) · [Revisión para publicar](publicacion.md)
 
 ## Catálogo confirmado
 
@@ -17,9 +17,9 @@ En el formulario, la modalidad en remoto aparece para ordenadores. El selector s
 
 ## Precios orientativos
 
-El taller confirmó que los importes de partida eran orientativos. Queda por aprobar cada mínimo. En [src/content.ts](../src/content.ts), busca `services` y modifica `prices` dentro de la familia correspondiente. Usa importes en euros sin el símbolo de moneda.
+Los importes actuales se muestran como precios de partida orientativos. El taller puede ajustarlos por dispositivo. En [src/content.ts](../src/content.ts), busca `services` y modifica `prices` dentro de la familia correspondiente. Usa importes en euros sin el símbolo de moneda.
 
-| Dispositivo | Mínimo provisional |
+| Dispositivo | Precio desde |
 | --- | --- |
 | Mando | 20 € |
 | Consola | 30 € |
@@ -27,13 +27,13 @@ El taller confirmó que los importes de partida eran orientativos. Queda por apr
 | Portátil y MacBook | 35 € |
 | PC de sobremesa | 40 € |
 
-Una familia cerrada muestra el menor precio numérico de sus dispositivos. Por eso «Consolas y mandos» indica «Desde 20 €». Los 20 € corresponden al grupo de mandos. El precio de sustituir un joystick concreto sigue pendiente. Para mostrar «según modelo» usa `from: null`. Una lista de tarifas vacía muestra «A consultar». Revisa ambos estados del desplegable y el test de tarifas de [tests/site.spec.ts](../tests/site.spec.ts) al modificar precios.
+Una familia cerrada muestra el menor precio numérico de sus dispositivos. Por eso «Consolas y mandos» indica «Desde 20 €». Los 20 € corresponden al grupo de mandos. No se indica un precio específico para sustituir un joystick. Para mostrar «según modelo» usa `from: null`. Una lista de tarifas vacía muestra «A consultar». Revisa ambos estados del desplegable y el test de tarifas de [tests/site.spec.ts](../tests/site.spec.ts) al modificar precios.
 
-## Condiciones que hay que validar
+## Condiciones que muestra la web
 
-- El borrador del taller indica diagnóstico gratuito y presupuesto cerrado antes de reparar. Conviene verificar qué ocurre si se rechaza el presupuesto.
+- El diagnóstico se presenta como gratuito y el presupuesto se cierra antes de reparar.
 - Las 24–48 horas se presentan como una media. El plazo depende del fallo y de la disponibilidad de piezas.
-- El texto aprobado es «Garantía en todas las reparaciones». Confirma cuánto dura y cuándo se aplica la revisión sin coste.
+- El texto aprobado es «Garantía en todas las reparaciones». Consulta al taller antes de añadir una duración o cambiar la cobertura.
 - El formulario ofrece entrega en taller o por correo postal. Antes del envío, el cliente espera a recibir los datos del taller.
 
 ## Dónde cambiar cada texto

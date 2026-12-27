@@ -1,4 +1,4 @@
-import logo from '../Info-Reference/Logo/logo1.jpeg'
+import logo from './images/marca/logo1.jpeg'
 
 // Las piezas usan el mismo encuadre que el símbolo de las tarjetas.
 // Contornos de Identidad-visual/01-Logos/SVG/07-Simbolo-Color.svg.

@@ -154,7 +154,7 @@ h3 button[aria-expanded=true] svg path:last-child { transform: scaleY(0) }
   content: ''; position: absolute; z-index: -1; height: 190%; aspect-ratio: 1;
   top: -45%; right: max(-4%, calc((100% - var(--max)) / 2 - 150px)); rotate: -14deg;
   background: #003e2b; opacity: .19;
-  mask: url('../Info-Reference/Logo/logo1.jpeg') 50% 19.5% / 162% auto no-repeat;
+  mask: url('./images/marca/logo1.jpeg') 50% 19.5% / 162% auto no-repeat;
   mask-mode: luminance;
 }
 .end .wrap, footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: clamp(48px,5vw,86px) }

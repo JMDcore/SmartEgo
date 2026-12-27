@@ -1,6 +1,6 @@
 # Guía de mantenimiento de SmartEgo
 
-SmartEgo Reparaciones es una web en español de España para un taller de electrónica. Su objetivo es explicar los servicios y facilitar una solicitud de diagnóstico. Consulta [README.md](README.md) para arrancarla, [docs/contenido.md](docs/contenido.md) para las decisiones comerciales y [docs/publicacion.md](docs/publicacion.md) para las tareas pendientes.
+SmartEgo Reparaciones es una web en español de España para un taller de electrónica. Su objetivo es explicar los servicios y facilitar una solicitud de diagnóstico. Consulta [README.md](README.md) para arrancarla, [docs/contenido.md](docs/contenido.md) para las decisiones comerciales y [docs/publicacion.md](docs/publicacion.md) para comprobar la publicación.
 
 ## Cómo pedir un cambio a una IA
 
@@ -29,7 +29,7 @@ Por ejemplo, para actualizar tarifas, indica la familia, el dispositivo, la cant
 - El contacto depende de `VITE_WORKSHOP_WHATSAPP` y `VITE_WORKSHOP_EMAIL`. Configúralos al compilar. El formulario abre una aplicación externa y el usuario confirma allí. Evita presentar el borrador como un mensaje enviado. Los secretos de servidor deben quedar fuera del navegador.
 - El código postal español es opcional. Se consulta en el navegador, con elección o edición manual si hay varios municipios. Solo se incluye la localidad en el mensaje. Mantén las atribuciones del directorio en [index.html](index.html).
 - La marca se corresponde con las tarjetas del taller. Mantén el símbolo original, la variante B en la cabecera y el sello en el pie. La entrada se reproduce una vez por sesión de pestaña y respeta el movimiento reducido. Consulta la [paleta](Identidad-visual/06-Recursos/Paleta-SmartEgo.css) y los [créditos](docs/imagenes.md).
-- Conserva las dos imágenes de [Info-Reference/Logo](Info-Reference/Logo/). Vite las importa directamente. El móvil usa otra orientación del mando. Comprueba los puntos interactivos con ambos encuadres.
+- Conserva las dos imágenes de [src/images/marca](src/images/marca/). Vite las importa directamente. El móvil usa otra orientación del mando. Comprueba los puntos interactivos con ambos encuadres.
 - Mantén el desplazamiento libre en la sección 3D, con el mando como vista inicial y el joystick bajo selección. Respeta las alternativas de movimiento reducido y los navegadores sin WebGL 2.
 - La medición es orientativa. El simulador queda separado del sitio real. [Prueba del mando](docs/mando.md) explica cómo verificar ambas variantes.
 

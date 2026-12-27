@@ -14,5 +14,9 @@ const portableHead: Plugin = {
 
 export default defineConfig(({ mode }) => ({
   plugins: [react(), mode === 'demo' && [portableHead, viteSingleFile()]],
-  build: { outDir: mode === 'demo' ? 'demo' : 'dist' },
+  build: {
+    outDir: mode === 'demo' ? 'demo' : 'dist',
+    // La demo comparte carpeta con las entregas anteriores del taller.
+    emptyOutDir: mode !== 'demo',
+  },
 }))

@@ -18,7 +18,9 @@ Con movimiento reducido, la vista inicial aparece despiezada. Si falta WebGL 2 s
 
 El simulador usa entradas artificiales en un archivo aparte. Permite revisar la interfaz y los cálculos. La conexión física depende del dispositivo, del sistema y del navegador.
 
-## Prueba real pendiente
+## Prueba con un mando real
+
+El comprobador ya se ha probado con un mando físico. Para comprobar otro modelo o repetir la prueba en el dominio del taller, sigue estos pasos.
 
 1. Abre «Test de drift» en el menú o visita `/#test-drift`. Si el navegador limita el acceso a mandos en un archivo local, abre la web en una pestaña independiente por HTTPS o en localhost. La detección depende de la [Gamepad API del navegador](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API).
 2. Conecta el mando con un cable USB de datos o emparéjalo por Bluetooth. Pulsa un botón del mando con la página activa. Si aparecen varios, selecciona el que quieras probar. En mandos con distribución personalizada, comprueba los cuatro ejes y confirma su asignación.
