@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { loadEnv } from 'vite'
+import contacto from '../src/contacto.json' with { type: 'json' }
 
 test('una sola guía acompaña al punto señalado con ratón o teclado', async ({page}) => {
   await page.goto('/')
@@ -158,8 +159,11 @@ test('se puede revisar, editar y copiar la solicitud con el formato de cada cana
   const whatsapp = dialog.getByRole('link',{name:'WhatsApp'})
   const mail = dialog.getByRole('link',{name:'Correo electrónico'})
   const env = loadEnv('production', process.cwd(), 'VITE_WORKSHOP_')
-  const phone = (env.VITE_WORKSHOP_WHATSAPP || '').replace(/\D/g, '')
-  const recipient = (env.VITE_WORKSHOP_EMAIL || '').trim()
+  expect(contacto.whatsapp).toMatch(/^[1-9]\d{6,14}$/)
+  expect(contacto.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)
+  const phone = (env.VITE_WORKSHOP_WHATSAPP?.trim() || contacto.whatsapp).replace(/\D/g, '')
+  const recipient = env.VITE_WORKSHOP_EMAIL?.trim() || contacto.email
+  await expect(dialog.getByText('Confirma el envío en la aplicación que elijas.')).toBeVisible()
   const verifyLinks = async () => {
     const url = new URL(await whatsapp.getAttribute('href') || '')
     expect(url.origin).toBe('https://wa.me')

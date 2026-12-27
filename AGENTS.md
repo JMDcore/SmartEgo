@@ -14,7 +14,7 @@ Por ejemplo, para actualizar tarifas, indica la familia, el dispositivo, la cant
 
 | Cambio | Archivos principales | Qué revisar |
 | --- | --- | --- |
-| Despliegue y actualizaciones | [docs/publicacion.md](docs/publicacion.md), [.env.example](.env.example) | Contactos antes de compilar, contenido de `dist/`, dominio y HTTPS |
+| Despliegue y actualizaciones | [docs/publicacion.md](docs/publicacion.md), [src/contacto.json](src/contacto.json) | Destinatarios del formulario, contenido de `dist/`, dominio y HTTPS |
 | Catálogo y tarifas | [src/content.ts](src/content.ts), [src/main.tsx](src/main.tsx) | Mínimo del grupo, panel abierto, opciones de dispositivo y selector en remoto |
 | Portada y navegación | [src/Hero.tsx](src/Hero.tsx), [src/styles.css](src/styles.css) | Encuadre, puntos, carrusel, navegación por teclado y anclas |
 | Marca y redes | [src/Brand.tsx](src/Brand.tsx), [src/BrandMark.tsx](src/BrandMark.tsx), [src/brand.css](src/brand.css), [src/SocialLinks.tsx](src/SocialLinks.tsx) | Cabecera, animación de entrada, pie y perfiles |
@@ -27,7 +27,7 @@ Por ejemplo, para actualizar tarifas, indica la familia, el dispositivo, la cant
 ## Decisiones que conviene conservar
 
 - Respeta los servicios confirmados. Ante un precio, plazo, tratamiento de garantía o servicio nuevo sin confirmar, señala la duda al responsable. Los importes actuales son orientativos.
-- El contacto depende de `VITE_WORKSHOP_WHATSAPP` y `VITE_WORKSHOP_EMAIL`. Configúralos al compilar. El formulario abre una aplicación externa y el usuario confirma allí. Evita presentar el borrador como un mensaje enviado. Los secretos de servidor deben quedar fuera del navegador.
+- Los contactos públicos del taller están en [src/contacto.json](src/contacto.json). El proyecto funciona sin `.env.local`. Las variables opcionales `VITE_WORKSHOP_WHATSAPP` y `VITE_WORKSHOP_EMAIL` sustituyen cada valor al compilar si tienen contenido. El formulario abre una aplicación externa y el usuario confirma allí. Evita presentar el borrador como un mensaje enviado. Los secretos de servidor deben quedar fuera del navegador.
 - El código postal español es opcional. Se consulta en el navegador, con elección o edición manual si hay varios municipios. Solo se incluye la localidad en el mensaje. Mantén las atribuciones del directorio en [index.html](index.html).
 - La marca se corresponde con las tarjetas del taller. Mantén el símbolo original, la variante B en la cabecera y el sello en el pie. La entrada se reproduce una vez por sesión de pestaña y respeta el movimiento reducido. Consulta la [paleta](Identidad-visual/06-Recursos/Paleta-SmartEgo.css) y los [créditos](docs/imagenes.md).
 - Conserva las dos imágenes de [src/images/marca](src/images/marca/). Vite las importa directamente. El móvil usa otra orientación del mando. Comprueba los puntos interactivos con ambos encuadres.

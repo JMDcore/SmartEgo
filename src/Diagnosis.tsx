@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Copy, Mail, MapPin, MessageCircle, Monitor, Package, X } from 'lucide-react'
 import { computers, services, type Device, type Service } from './content'
+import contacto from './contacto.json'
 import { LocationFields } from './LocationFields'
 
-const phone = (import.meta.env.VITE_WORKSHOP_WHATSAPP || '').replace(/\D/g, '')
-const email = (import.meta.env.VITE_WORKSHOP_EMAIL || '').trim()
+const phone = (import.meta.env.VITE_WORKSHOP_WHATSAPP?.trim() || contacto.whatsapp).replace(/\D/g, '')
+const email = import.meta.env.VITE_WORKSHOP_EMAIL?.trim() || contacto.email
 const recipientHint = phone && email ? 'Confirma el envío en la aplicación que elijas.'
   : !phone && !email ? 'En la aplicación que elijas, añade el contacto de SmartEgo y confirma el envío.'
   : phone ? 'Si eliges correo electrónico, añade la dirección de SmartEgo antes de enviar.'

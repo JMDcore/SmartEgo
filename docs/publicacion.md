@@ -1,6 +1,6 @@
 # Publicación y mantenimiento de SmartEgo
 
-[Inicio](../README.md) · [Configurar el contacto](#contactos-del-taller) · [Actualizar](#actualizar-la-web) · [Resolver problemas](#problemas-frecuentes)
+[Inicio](../README.md) · [Cambiar los contactos](#contactos-del-taller) · [Actualizar](#actualizar-la-web) · [Resolver problemas](#problemas-frecuentes)
 
 ## Preparar la web en tu ordenador
 
@@ -8,14 +8,12 @@ Si aún no tienes el proyecto, sigue los [pasos del README](../README.md#cómo-p
 
 ### Contactos del taller
 
-En tu copia del repositorio, crea `.env.local` junto a `package.json` copiando [`.env.example`](../.env.example). Si ya existe, edítalo. En Windows, comprueba que no se ha añadido la extensión `.txt`. Escribe el teléfono con prefijo internacional, solo dígitos. Para España, usa 34 seguido de las nueve cifras.
+La web y la demo usan el WhatsApp y el correo de [src/contacto.json](../src/contacto.json). Puedes [compilar directamente](#compilar-y-probar).
 
-```dotenv
-VITE_WORKSHOP_WHATSAPP=
-VITE_WORKSHOP_EMAIL=
-```
+- **Para cambiar los contactos del taller**, edita `whatsapp` y `email` en ese archivo. Escribe el teléfono con prefijo internacional y solo dígitos. Para España, usa 34 seguido de las nueve cifras.
+- **Para probar otros destinatarios en tu equipo**, copia [`.env.example`](../.env.example) como `.env.local` junto a `package.json`. Rellena solo `VITE_WORKSHOP_WHATSAPP` o `VITE_WORKSHOP_EMAIL` si quieres sustituir uno de los dos. Los campos vacíos conservan los datos del taller.
 
-Git ignora `.env.local`. Vite incorpora las variables `VITE_` al JavaScript que recibe el visitante. Usa exclusivamente datos de contacto públicos del negocio. Mantén las contraseñas y las claves de API fuera de estas variables. Reinicia el servidor de desarrollo después de cambiarlas. Para que el sitio publicado refleje los cambios hay que recompilar y volver a publicar.
+Git ignora `.env.local`, pero los valores usados al compilar son visibles en el navegador. Utiliza solo contactos públicos. Si cambias las variables, reinicia el servidor de desarrollo. Antes de publicar, retira los valores de prueba y vuelve a compilar.
 
 ### Compilar y probar
 
@@ -28,7 +26,7 @@ npm run build
 npm run preview
 ```
 
-La comprobación de contacto valida el formato. Si dejas los campos vacíos, la web se podrá compilar pero pedirá al cliente que añada el destinatario. Antes de publicar comprueba ambos valores en la vista previa.
+La comprobación de contacto valida el formato de los dos destinatarios sin enviar mensajes. Antes de publicar, revísalos en la vista previa.
 
 1. Abre la dirección de la terminal. Pulsa **Pedir diagnóstico gratis**, usa datos ficticios y elige **Preparar solicitud**.
 2. Revisa el resumen. Comprueba el número de WhatsApp, el destinatario del correo, el asunto y el cuerpo. Cierra los borradores sin enviarlos.
@@ -269,7 +267,7 @@ readlink -f /srv/smartego/actual
 | El VPS no responde por HTTPS | Revisa los registros `A` y `AAAA` de los dos nombres, los puertos 80 y 443 y los [registros de Caddy](https://caddyserver.com/docs/running#using-the-service) con `sudo journalctl -u caddy -n 50 --no-pager`. |
 | El túnel falla o muestra 502 | Prueba `curl -I http://127.0.0.1:8080` en el mini-PC. Si responde 200, revisa el servicio HTTP de ambas rutas, `systemctl is-active cloudflared` y el estado del túnel en Cloudflare. |
 | La página sigue mostrando la versión anterior | Comprueba `readlink -f /srv/smartego/actual`. Recarga sin caché y revisa la caché del proveedor si la activaste. |
-| Falta el número o el correo al preparar una solicitud | Revisa [los contactos de la compilación](#contactos-del-taller) y vuelve a generar `dist/`. |
+| Aparece otro número o correo al preparar una solicitud | Revisa si `.env.local` o el entorno de compilación sustituyen [los contactos del taller](#contactos-del-taller) y vuelve a generar `dist/`. |
 
 Mantén el sistema al día con `sudo apt update` y `sudo apt upgrade`. Programa los reinicios necesarios cuando afecten lo menos posible al taller. Comprueba periódicamente la renovación del dominio y los accesos del responsable.
 

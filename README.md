@@ -6,21 +6,18 @@ Web del taller con catálogo de reparaciones, despiece 3D de un mando, test de d
 
 ## Cómo publicar la web
 
-Con Git y Node.js 22.12 o posterior, clona el proyecto e instala las dependencias en tu ordenador.
+Con Git y Node.js 22.12 o posterior, ejecuta estos comandos en tu ordenador.
 
 ```bash
 git clone https://github.com/JMDcore/SmartEgo.git
 cd SmartEgo
 npm ci
-```
-
-Guarda una copia de [`.env.example`](.env.example) con el nombre `.env.local` y [añade el número de WhatsApp y el correo del taller](docs/publicacion.md#contactos-del-taller). Después, genera la web y ábrela en la dirección que indique la terminal.
-
-```bash
 npm run comprobar:contacto
 npm run build
 npm run preview
 ```
+
+Abre la dirección que indique la terminal. El formulario ya usa los [contactos del taller](docs/publicacion.md#contactos-del-taller).
 
 Publica solo el contenido de **`dist/`** en la raíz del dominio. La [guía de despliegue](docs/publicacion.md) explica cómo registrar el dominio y configurar HTTPS en un [VPS](docs/publicacion.md#4a-vps) o en un [mini-PC](docs/publicacion.md#4b-mini-pc).
 
