@@ -1,0 +1,145 @@
+/* La carcasa sitúa el despiece en el alojamiento del stick izquierdo. */
+.viewer { min-width: 0; isolation: isolate }
+.model-content {
+  height: clamp(315px, min(39vw, 100svh - var(--header) - 272px), 604px);
+  position: relative; min-width: 0;
+}
+.model-content::before, .model-content::after {
+  content: ''; position: absolute; pointer-events: none; z-index: -1;
+}
+.model-content::before {
+  width: 166%; aspect-ratio: 760/460; top: 54%; left: 50%;
+  transform-origin: 36.84% 50.87%; transform: translate(-36.84%, -50.87%) rotate(-16deg);
+  background: url('./images/despiece.svg') center / contain no-repeat;
+  opacity: .18;
+  mask-image: radial-gradient(ellipse 44% 56% at 37% 51%,transparent 24%,black 62%,transparent 100%),
+    linear-gradient(transparent 6%, black 25% 63%, transparent 85%);
+  mask-composite: intersect;
+}
+.model-content::after {
+  inset: -10% -18%; background: radial-gradient(ellipse, #3039328f, transparent 70%);
+}
+.model-content canvas, .model-content img, .part-lines {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+}
+.model-content canvas { outline-offset: -6px; filter: drop-shadow(0 23px 20px #000b) }
+.loaded canvas { cursor: grab; touch-action: pan-y pinch-zoom }
+.loaded canvas:active { cursor: grabbing }
+.part-lines { pointer-events: none; font: 500 15px Plex, monospace; text-anchor: middle; fill: currentColor }
+.viewer.static canvas, .viewer:not(.loaded) .part-lines { display: none }
+.part-lines g { color: #d7dddb; transition: color .28s }
+.part-lines path { stroke: currentColor; fill: none; opacity: .65 }
+.part-lines .selected { color: var(--turquoise) }
+.part-lines .selected path { opacity: 1 }
+.part-lines text { dominant-baseline: central; paint-order: stroke; stroke: #101311; stroke-width: 4px }
+.model-guide {
+  grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+  column-gap: clamp(24px, 3.2vw, 60px); min-height: 124px; padding-block: 20px;
+  margin-top: clamp(24px, 2.8vw, 54px); border-top: 1px solid var(--line); position: relative;
+}
+.viewer.static { padding-bottom: 36px }
+.waiting .model-guide { visibility: hidden }
+.model-hint, .model-controls, .model-steps { display: flex; align-items: center }
+.model-controls { gap: 14px }
+.model-hint { gap: 8px; color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; margin-right: 1vw }
+.model-controls .btn { font-size: 14px; padding-inline: 5px; gap: 8px; height: 44px }
+.model-controls .btn:hover { color: var(--green) }
+.model-controls .circle { width: 41px; height: 41px }
+.model-steps button {
+  position: relative; font: 500 15px Plex, monospace; color: var(--muted);
+  width: clamp(44px, 3.65vw, 60px); height: 44px; transition: color .22s;
+}
+.model-steps button::after {
+  content: ''; position: absolute; inset: auto 10px 0; height: 2px; background: var(--green);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease);
+}
+.model-steps button:hover, .model-steps button[aria-pressed=true] { color: var(--green) }
+.model-steps button[aria-pressed=true]::after { transform: none }
+.part-copy { animation: part-in .3s ease-out }
+.part-copy h3 { font: 680 20px/1.2 Archivo,sans-serif; letter-spacing: -.025em }
+.viewer .part-copy p { margin-top: 5px; font-size: 15px; line-height: 1.5; color: #bcc1bd }
+@keyframes part-in { from { opacity: .25; transform: translateY(4px) } }
+@media (max-width: 1160px) {
+  .model-hint { display: none }
+  .viewer .part-copy p { font-size: 14px }
+  .part-copy h3 { font-size: 18px }
+  .part-lines { font-size: 13px }
+  .model-controls { gap: 8px }
+}
+@media (max-width: 760px) {
+  .model-content { height: clamp(235px, 84vw, 410px) }
+  .model-content canvas { filter: drop-shadow(0 14px 12px #0009) }
+  .model-guide {
+    grid-template-columns: 1fr auto; gap: 17px 4px; padding-block: 13px 22px;
+    margin-top: 18px; margin-inline: 0;
+  }
+  .part-copy { grid-area: 2/1/3/-1; min-height: 70px }
+  .model-steps { margin-left: -9px }
+  .model-steps button { width: 40px; font-size: 13px }
+  .model-controls .btn { padding-inline: 4px; font-size: 12px; gap: 6px }
+  .model-controls .circle { width: 38px; height: 38px }
+}
+
+/* Ambos despieces comparten la misma superficie de trabajo. */
+.model-workspace { display: contents }
+.model-scene { position: relative; min-width: 0 }
+.model-toolbar, .model-switch, .model-switch button, .model-zoom, .model-zoom button {
+  display: flex; align-items: center;
+}
+.model-toolbar { justify-content: space-between; gap: 8px; position: relative; z-index: 1; margin-bottom: 8px }
+.model-switch { gap: clamp(14px, 2vw, 26px); border-bottom: 1px solid var(--line) }
+.model-switch button {
+  gap: 8px; position: relative; height: 44px; font-size: 14px; font-weight: 700;
+  letter-spacing: -.025em; color: var(--muted); transition: color .22s;
+}
+.model-switch button::after {
+  content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--green);
+  transform: scaleX(0); transition: transform var(--slide);
+}
+.model-switch button:is(:hover,[aria-pressed=true]) { color: white }
+.model-switch button[aria-pressed=true] svg { color: var(--green) }
+.model-switch button[aria-pressed=true]::after { transform: scaleX(1) }
+.expand-model { width: 38px; height: 38px; flex-shrink: 0 }
+[data-device=mando] .model-content::before { display: none }
+.model-workspace[data-device=mando] .model-content::after {
+  background: radial-gradient(ellipse at 53% 48%, #3645448a, transparent 69%);
+}
+body:has(.model-workspace.expanded) { overflow: hidden }
+.drift:has(.model-workspace.expanded) { overflow: visible }
+.viewer:has(.model-workspace.expanded) { position: relative; z-index: 20 }
+.model-workspace.expanded {
+  position: fixed; inset: 0; z-index: 20; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-rows: minmax(0,1fr) auto;
+  padding: max(14px,env(safe-area-inset-top)) 5vw env(safe-area-inset-bottom);
+  background: #0c0e0e;
+}
+.model-workspace.expanded .model-scene { display: grid; grid-template-rows: auto minmax(0,1fr); min-height: 0 }
+.expanded .model-content { margin: 0; height: auto; min-height: 0; overflow: hidden }
+.expanded .model-content::before { display: none }
+.expanded .model-content canvas { touch-action: none }
+.expanded .model-content.panning canvas { cursor: move }
+.model-workspace.expanded .model-guide { margin: 0; border-bottom: none; min-height: 0 }
+.model-zoom {
+  position: absolute; bottom: 12px; right: 0; background: #0c0e0ed9; border: 1px solid var(--line); border-radius: 6px;
+}
+.model-zoom button { height: 40px; min-width: 40px; justify-content: center; font: 500 13px Plex,monospace }
+.model-zoom button:disabled { color: #858882; cursor: default }
+.model-zoom button:not(:disabled):hover { color: var(--green) }
+@media (max-width:760px) {
+  .model-scene { margin-top: 24px }
+  .model-toolbar { margin-bottom: 0 }
+  .model-switch button { font-size: 13px; gap: 6px }
+  .model-workspace.expanded .model-scene { margin-top: 0 }
+  .expanded .model-guide { padding-block: 9px 14px; row-gap: 10px }
+  .expanded .part-copy { min-height: 64px }
+}
+@media (max-width:760px) and (orientation:portrait) {
+  /* En vertical, deja los controles de zoom fuera del área de las piezas. */
+  .model-zoom { position: static; justify-self: end; margin-block: 6px 10px }
+}
+@media (max-height:520px) {
+  .model-workspace.expanded { padding-top: 0 }
+  .expanded .model-guide { display: flex; justify-content: space-between; padding-block: 4px }
+  .expanded .part-copy { display: none }
+  .expanded .model-toolbar { margin-bottom: 0 }
+}

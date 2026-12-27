@@ -1,0 +1,385 @@
+.section { padding-block: clamp(76px,7vw,124px) }
+.section.visible { animation: rise .75s cubic-bezier(.15,.7,.25,1) both }
+h2 { font-size: clamp(44px,4.8vw,83px); margin-top: .3em; font-variation-settings: 'wdth' 96 }
+.section p { text-wrap: pretty; letter-spacing: -.006em }
+.section p, footer p { font-size: clamp(16px,1.15vw,20px); line-height: 1.65; color: var(--muted); font-weight: 500 }
+
+/* Servicios */
+#servicios { padding-top: clamp(50px, 7.8svh, 110px) }
+.catalog { display: grid; align-items: start; grid-template-columns: 1fr 1.05fr; gap: 6%; margin-top: clamp(32px,3.2vw,55px) }
+.service-view { position: relative; height: clamp(454px,35.6vw,600px); overflow: hidden; border-radius: var(--radius); background: #131514 }
+.service-view img, .expand img { width: 100%; object-fit: cover; filter: saturate(.74) }
+.service-view img {
+  height: 100%; position: absolute; inset: 0; opacity: 0; transform: scale(1.045);
+  transition: opacity .43s ease, transform .8s cubic-bezier(.18,.72,.24,1);
+}
+.service-view img.current { opacity: 1; transform: none }
+.service h3 button, .question h3 button {
+  display: flex; width: 100%; align-items: center; gap: 16px; text-align: left; letter-spacing: -.025em;
+  font: 680 clamp(22px,1.9vw,34px)/1.2 Archivo,sans-serif; padding-block: clamp(20px,1.58vw,28px); transition: color .25s;
+}
+.service, .question { position: relative; border-top: 1px solid var(--line) }
+.service::before, .question::before {
+  content: ''; position: absolute; top: -1px; left: 0; height: 2px; width: 52px;
+  background: var(--green); transform: scaleX(0); transform-origin: left; transition: transform .36s var(--ease);
+}
+:is(.service,.question):has(button[aria-expanded=true])::before { transform: scaleX(1) }
+.service:last-of-type, .question:last-child { border-bottom: 1px solid var(--line) }
+h3 button[aria-expanded=true] { color: var(--green) }
+@media (hover: hover) { h3 button:hover { color: var(--green) } }
+.service h3 small { flex-shrink: 0; margin-left: auto; font: 500 14px/1 Manrope,sans-serif; color: var(--muted); letter-spacing: 0 }
+.service h3 small b { margin-left: .28em; font: 500 16px/1 Plex,monospace; color: var(--white); white-space: nowrap }
+.service h3 small:not(:empty) { animation: label-in .22s var(--ease) backwards }
+.rates {
+  display: flex; flex-wrap: wrap; gap: 5px 22px; list-style: none; margin-block: 14px 2px;
+  color: #c6cbc8; font-size: clamp(13px,1vw,16px); line-height: 1.5; font-weight: 550;
+}
+.rates li { white-space: nowrap }
+.rates b { font: 500 1.06em Plex,monospace; color: var(--white); margin-left: .2em }
+.service h3 button > span { transition: transform var(--slide) }
+@media (hover: hover) {
+  .service h3 button[aria-expanded=false]:hover > span { transform: translateX(4px) }
+}
+h3 button svg { transition: rotate var(--slide) }
+h3 button[aria-expanded=true] svg { rotate: 180deg }
+h3 button svg path:last-child { transform-origin: center; transition: transform var(--slide) }
+h3 button[aria-expanded=true] svg path:last-child { transform: scaleY(0) }
+.expand { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--slide) }
+.expand > div { overflow: hidden; min-height: 0; opacity: 0; translate: 0 -6px; transition: opacity .16s, translate var(--slide) }
+.expand img { display: none }
+.expand:not([inert]) { grid-template-rows: 1fr }
+.expand:not([inert]) > div { opacity: 1; translate: 0; transition: opacity .22s .08s, translate var(--slide) .04s }
+.expand p { max-width: 33em; line-height: 1.56 }
+.expand .text-link { margin: 16px 24px 24px 0 }
+.service-list .note { margin-top: 18px; font-size: 14px; color: #a7acab; line-height: 1.5 }
+
+/* Joystick */
+.drift, .test-bench {
+  background: #0c0e0e;
+  overflow: clip;
+}
+.drift { border-top: 1px solid var(--line) }
+.test-bench { background: linear-gradient(#0c0e0e 60%,var(--bg)) }
+.drift .model-guide { border-bottom: 1px solid var(--line) }
+.drift .section {
+  display: grid; grid-template-columns: var(--workbench); align-items: center; column-gap: 4%;
+  padding-block: clamp(36px, 3.6vw, 66px) 0;
+}
+.drift .section.visible { animation: none }
+.drift-copy { position: relative; z-index: 1 }
+.drift-copy h2 { font-size: clamp(44px, 5.25vw, 84px) }
+.drift-copy p { font-size: clamp(16px,1.25vw,20px); margin-top: 20px; max-width: 27em }
+.drift-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 26px; margin-top: clamp(24px, 2.5vw, 36px) }
+.drift-actions .text-link { font-size: 14px }
+
+
+/* Pasos y garantía */
+#proceso { padding-block: clamp(52px, 4.5vw, 82px) clamp(44px, 4vw, 70px) }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5%; margin-top: clamp(34px,3vw,54px) }
+.step.visible { animation: rise .6s backwards }
+.step:nth-child(2) { animation-delay: .1s }
+.step:nth-child(3) { animation-delay: .2s }
+.step-head {
+  display: flex; align-items: center; gap: clamp(12px,1.4vw,24px); margin-bottom: 24px;
+}
+.step-head::before {
+  content: ''; height: 1px; flex-grow: 1; order: 1;
+  background: repeating-linear-gradient(to right,#ffffff42 0 4px,transparent 4px 9px);
+  transform-origin: left;
+}
+.step-head span { color: var(--turquoise); font: 500 clamp(15px,1.16vw,20px)/1 Plex,monospace }
+.workshop-art { overflow: visible; width: clamp(112px, 10.3vw, 174px); margin-left: -6px; color: #d3d9d6 }
+.workshop-art .surface { fill: #101312 }
+.workshop-art .shade { fill: #343937 }
+.workshop-art .fine { stroke: #8d9994; stroke-width: 1.3 }
+.workshop-art .accent { stroke: var(--green) }
+.workshop-art .tape { fill: #183629 }
+.step.visible .step-head::before { animation: rule-in .65s .22s var(--ease) backwards }
+/* The lens moves across the same drawing at 1.5× magnification. */
+.step.visible .magnifier, .step.visible .lens-image { animation: inspect 1.55s .24s cubic-bezier(.42,0,.24,1) backwards }
+.lens-image { --direction: -1 }
+@keyframes inspect {
+  0% { transform: translate(calc(-40px * var(--direction, 1)), calc(7px * var(--direction, 1))) }
+  42% { transform: translate(calc(-26px * var(--direction, 1)), calc(-12px * var(--direction, 1))) }
+  76% { transform: translate(calc(6px * var(--direction, 1)), calc(-6px * var(--direction, 1))) }
+  100% { transform: translate(0,0) }
+}
+.step.visible .tick { stroke-dasharray: 1; animation: check-off .35s .36s var(--ease) backwards }
+.step.visible .tick + .tick { animation-delay: .68s }
+.step.visible .tick + .tick + .tick { animation-delay: 1s }
+@keyframes check-off { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+/* Each flap hinges on its own oblique edge. */
+.step.visible .lid-right { animation: fold-right .5s .28s var(--ease) backwards }
+.step.visible .lid-left { animation: fold-left .5s .4s var(--ease) backwards }
+.step.visible .box-tape { animation: seal-box .35s .86s var(--ease) backwards }
+.step.visible .delivered { transform-origin: 121px 79px; animation: check-in .32s 1.08s var(--ease) backwards }
+.step.visible .delivered .tick { animation-delay: 1.25s }
+@keyframes fold-right { from { transform: matrix(1,0,-1.2,.9,0,0) } }
+@keyframes fold-left { from { transform: matrix(1,0,-.52,-.65,0,0) } }
+@keyframes seal-box { from { clip-path: inset(0 0 0 100%) } to { clip-path: inset(0) } }
+@keyframes check-in { from { opacity: 0; transform: scale(.65) } 75% { opacity: 1; transform: scale(1.05) } }
+.step h3, .guarantee h3 { font: 700 clamp(23px,1.75vw,30px)/1.2 Archivo,sans-serif; letter-spacing: -.03em; margin-bottom: 12px }
+.guarantee {
+  --stub: clamp(190px, 18vw, 280px);
+  scroll-margin-top: 24px; position: relative; isolation: isolate;
+  display: grid; grid-template-columns: auto 1fr var(--stub); align-items: center;
+  margin-top: clamp(46px,4.8vw,88px); padding: 26px 0 26px 2.8%; border-radius: 8px;
+  background: linear-gradient(100deg,#191d1b,#101311 60%);
+  mask: radial-gradient(circle at calc(100% - var(--stub)) 0,transparent 8px,black 9px) top / 100% 51% no-repeat,
+        radial-gradient(circle at calc(100% - var(--stub)) 100%,transparent 8px,black 9px) bottom / 100% 51% no-repeat;
+}
+.guarantee::before {
+  content: ''; position: absolute; right: var(--stub); inset-block: 14px; width: 1px;
+  background: repeating-linear-gradient(#ffffff4a 0 5px, transparent 5px 11px);
+}
+.guarantee::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: repeating-linear-gradient(124deg,transparent 0 8px,#ffffff0d 8px 9px);
+  mask-image: linear-gradient(90deg,black,transparent 26%);
+}
+.guarantee > svg { color: #d3d9d6; width: clamp(90px,9vw,140px) }
+.guarantee > div { padding-inline: clamp(20px, 2.5vw, 42px) }
+.guarantee h3 { margin-bottom: 7px; font-size: clamp(23px,2vw,32px); text-wrap: balance }
+.guarantee p { color: #c1c6c3; max-width: 37em; line-height: 1.55; text-wrap: balance }
+.guarantee .btn { justify-self: center; min-width: 150px }
+.questions {
+  display: grid; grid-template-columns: .8fr 1.2fr; gap: 6%;
+  padding-top: 12px; scroll-margin-top: 45px;
+}
+.questions h2 { margin-top: 0 }
+.question h3 button { justify-content: space-between; font-size: clamp(18px,1.42vw,26px); line-height: 1.4; font-weight: 600; text-wrap: pretty; padding-block: clamp(21px,1.85vw,32px) }
+.question p { padding-bottom: 28px; max-width: 94% }
+.end { background: var(--green); color: var(--bg); position: relative; overflow: clip; isolation: isolate }
+.end::before {
+  content: ''; position: absolute; z-index: -1; height: 190%; aspect-ratio: 1;
+  top: -45%; right: max(-4%, calc((100% - var(--max)) / 2 - 150px)); rotate: -14deg;
+  background: #003e2b; opacity: .19;
+  mask: url('../Info-Reference/Logo/logo1.jpeg') 50% 19.5% / 162% auto no-repeat;
+  mask-mode: luminance;
+}
+.end .wrap, footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: clamp(48px,5vw,86px) }
+.end .btn { color: var(--white); background: var(--bg) }
+.end .btn:focus-visible { outline-color: black }
+.end h2 { margin: 0; font-size: clamp(34px,4.6vw,82px); text-wrap: balance }
+footer.wrap { padding-block: clamp(28px,3vw,48px) }
+footer .brand img { width: clamp(124px,10vw,160px); height: auto; border-radius: 50% }
+footer p { font-size: 14px }
+.socials {
+  display: flex; align-items: center; gap: clamp(16px,2vw,36px); list-style: none;
+  margin-left: auto; margin-right: clamp(0px,3vw - 24px,40px);
+}
+.socials a {
+  display: flex; align-items: center; gap: 8px; min-height: 44px;
+  font-size: 14px; font-weight: 650; color: #d3d9d6; transition: color .2s;
+}
+.socials a:is(:hover,:focus-visible) { color: var(--green) }
+
+/* Solicitudes */
+dialog {
+  position: fixed; inset: 0; margin: auto; border: 1px solid #ffffff25; background: #101211;
+  border-radius: var(--radius); width: min(94vw,560px); max-width: none; max-height: 92dvh; overscroll-behavior: contain;
+  box-shadow: 0 28px 80px #0009;
+}
+dialog[open] { transition: opacity .2s, transform var(--slide) }
+dialog::backdrop { background: #000b; backdrop-filter: blur(9px); transition: opacity .24s }
+dialog.closing { transform: translateY(8px) scale(.99); opacity: 0; transition-duration: .16s; pointer-events: none }
+dialog.closing::backdrop { opacity: 0; transition-duration: .16s }
+@starting-style {
+  dialog[open] { opacity: 0; transform: translateY(14px) scale(.98) }
+  dialog[open]::backdrop { opacity: 0 }
+}
+.dialog-content { padding: clamp(22px,min(3vw,4dvh),38px) }
+dialog .close { top: 14px; right: 14px; border: 1px solid var(--line) }
+dialog .close:hover { color: white; border-color: #ffffff55 }
+dialog h2 { font-size: clamp(31px,5vw,46px); margin: 14px 0 22px }
+dialog .eyebrow { font-size: 11px }
+dialog form:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px }
+dialog label, legend { display: block; font-size: 14px; font-weight: 700; min-width: 0; transition: color .18s }
+dialog input:not([type=radio]), dialog select, dialog textarea, .method label {
+  display: block; width: 100%; background: #0a0c0b; margin-top: 8px; border-radius: 7px;
+  color: #f2f2f2; font-size: 15px; font-weight: 500; border: 1px solid #ffffff35; padding: 12px; outline-offset: 0;
+  transition: background .2s, border-color .2s, box-shadow .2s;
+}
+dialog textarea::placeholder { color: #929996 }
+dialog :is(input:not([type=radio]),select,textarea):focus {
+  outline: 1px solid var(--green); border-color: var(--green); box-shadow: 0 0 0 4px #22ef8012;
+}
+dialog form > label:focus-within, .location-fields > label:focus-within, .town-field:has(#town:focus) label { color: var(--green) }
+dialog p { text-wrap: pretty }
+@media (hover: hover) {
+  dialog :is(input:not([type=radio]),select,textarea,.method label):not(:focus):hover { border-color: #ffffff74 }
+}
+dialog select { min-height: 46px; cursor: pointer }
+.select-field { display: block; position: relative; margin-top: 8px }
+dialog .select-field select {
+  appearance: none; margin-top: 0; padding-right: 42px; text-overflow: ellipsis;
+}
+.select-field svg {
+  position: absolute; top: 50%; right: 14px; transform: translateY(-50%);
+  pointer-events: none; color: #c3c9c6; transition: color .2s;
+}
+.select-field:focus-within svg { color: var(--green) }
+@media (forced-colors: active) {
+  dialog .select-field select { appearance: auto; padding-right: 10px }
+  .select-field svg { display: none }
+}
+.location-fields {
+  display: grid; grid-template-columns: minmax(110px, 30%) minmax(0, 1fr);
+  column-gap: 14px; align-items: start;
+}
+.location-fields input::placeholder { color: #929996 }
+.town-field { min-width: 0 }
+.town-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px }
+.town-heading button { color: var(--green); font-size: 12px; font-weight: 650 }
+.postal-notice {
+  grid-column: 1/-1; margin-top: 7px; color: #bdc3c0;
+  font-size: 12px; line-height: 1.4; text-wrap: pretty;
+}
+.town-heading button:hover { color: white; text-decoration: underline }
+dialog textarea { resize: vertical }
+dialog fieldset { border: 0; min-width: 0 }
+.wide { grid-column: 1/-1 }
+.method { display: flex; gap: 12px }
+.method label {
+  display: flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer; font-size: 14px;
+  transition: background .2s, color .2s, border-color .2s, transform var(--press);
+}
+.method label:active { transform: scale(.98) }
+.method label svg { transition: transform var(--slide) }
+.method label:has(:checked) svg { transform: translateY(-1px) scale(1.09) }
+.method label:has(:checked) { color: var(--green); background: #22ef800d; border-color: var(--green) }
+.method input { position: absolute; width: 1px; opacity: 0 }
+.method label:has(:focus-visible) { outline: 2px solid white; outline-offset: 3px }
+dialog p { color: #bcbebe; line-height: 1.5; font-size: 14px }
+dialog fieldset p { margin-top: 12px; animation: settle-in .24s var(--ease) backwards }
+dialog form > p { text-align: center; font-size: 13px }
+.summary { animation: settle-in .26s var(--ease) backwards }
+.summary textarea {
+  margin: 0 0 22px; padding: 14px 16px; line-height: 1.45; color: #dae0dc;
+  field-sizing: content; max-height: min(50dvh, 480px); resize: none;
+}
+.summary h3 { font: 650 18px/1.3 Archivo,sans-serif; letter-spacing: -.015em }
+.channels { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-block: 12px }
+.channels .btn { font-size: 14px; padding-inline: 16px; height: 52px; gap: 10px }
+.channels .btn svg:first-child { color: var(--green) }
+.channels .btn svg:last-child { margin-left: auto }
+.channels .btn:is(:hover,:focus-visible) { border-color: var(--green); background: #22ef800d }
+.summary p { font-size: 13px }
+.summary-tools {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px;
+}
+.summary-tools button:first-child:hover { color: var(--green) }
+@media (max-width: 555px) {
+  .channels { grid-template-columns: 1fr; gap: 9px }
+  .summary-tools, .summary-tools .text-link { font-size: 13px }
+  .summary textarea[readonly] {
+    font-size: 15px; padding: 10px 12px; line-height: 1.4;
+    max-height: clamp(210px, 92dvh - 416px, 440px);
+  }
+  .method:has(:nth-child(3)) { gap: 6px }
+  .method:has(:nth-child(3)) label { flex-direction: column; padding-inline: 3px; font-size: clamp(11px,3vw,13px) }
+}
+@media (max-height: 830px) {
+  .dialog-content { padding-block: 22px }
+  dialog form:not([hidden]) { row-gap: 12px }
+  dialog h2 { margin: 10px 0 16px; font-size: clamp(30px,4.7vw,39px) }
+  dialog form textarea { height: 74px }
+  dialog .btn { height: 48px }
+}
+
+@media (max-height: 750px) {
+  dialog { max-height: calc(100dvh - 24px) }
+  dialog .select-field, dialog input:not([type=radio]), dialog textarea, .method label { margin-top: 6px }
+  dialog input:not([type=radio]), dialog .select-field select { min-height: 44px; padding-block: 10px }
+}
+
+@media (min-width: 761px) and (max-width: 1030px) {
+  footer.wrap { gap: 14px }
+  footer p, .socials a { font-size: 13px }
+  .socials { margin-right: 0 }
+  /* Mantener la pieza en el encuadre vertical del catálogo. */
+  .service-view img:nth-child(1) { object-position: 44% center }
+  .service-view img:nth-child(3) { object-position: 47% center }
+  .service-view img:nth-child(4) { object-position: 32% center }
+}
+@media (max-width: 1030px) {
+  .catalog { gap: 4% }
+  .catalog { grid-template-columns: .9fr 1.1fr }
+  .drift .section { grid-template-columns: 1fr 1.08fr }
+  .step h3 { font-size: clamp(19px,2.38vw,23px); font-variation-settings: 'wdth' 92 }
+  .step p { font-size: 15px }
+  .service h3 button { gap: 12px }
+  .service h3 small { font-size: 12px }
+  .rates { flex-direction: column; gap: 4px }
+  .guarantee .btn { min-width: auto }
+  .questions { grid-template-columns: .7fr 1.3fr }
+}
+@media (max-width: 760px) {
+  .section { padding-block: clamp(44px, 12vw, 64px); max-width: 500px }
+  #servicios { padding-block: clamp(44px, 12vw, 64px) }
+  #proceso { padding-block: 46px 50px }
+  .eyebrow { font-size: 11px }
+  h2 { font-size: clamp(35px,10vw,50px) }
+  .section p { font-size: 15px }
+  .catalog, .steps, .questions, .drift .section { display: block }
+  .catalog, .steps { margin-top: 32px }
+  .service-view { display: none }
+  .service h3 button { gap: 8px; font-size: clamp(18px,5.2vw,24px) }
+  .service h3 small b { font-size: 14px }
+  .service h3 svg { width: 20px }
+  .service-list .note { font-size: 13px }
+  .expand img { display: block; margin-inline: auto; width: 100%; aspect-ratio: 1.7; margin-bottom: 18px; border-radius: 9px }
+  .expand .text-link { font-size: 13px; margin-right: 18px }
+  .drift .section { padding-block: 48px 0 }
+  .drift-copy h2 { font-size: clamp(35px,10vw,50px) }
+  .steps { margin-top: 32px }
+  .step + .step { margin-top: 33px }
+  .step-head { margin-bottom: 15px; gap: 18px }
+  .workshop-art { width: 108px }
+  .step h3, .guarantee h3 { font-size: 21px; font-variation-settings: 'wdth' 100 }
+  .guarantee {
+    --stub: 84px;
+    grid-template-columns: auto 1fr; padding: 22px 22px 0; gap: 12px 14px;
+    mask: radial-gradient(circle at 0 calc(100% - var(--stub)),transparent 7px,black 8px) left / 51% 100% no-repeat,
+          radial-gradient(circle at 100% calc(100% - var(--stub)),transparent 7px,black 8px) right / 51% 100% no-repeat;
+  }
+  .guarantee::before {
+    inset: auto 14px var(--stub); height: 1px; width: auto;
+    background: repeating-linear-gradient(90deg,#ffffff4a 0 5px, transparent 5px 11px);
+  }
+  .guarantee::after { mask-image: linear-gradient(135deg,black,transparent 46%) }
+  .guarantee > svg { width: 68px }
+  .guarantee > div { display: contents }
+  .guarantee h3 { margin-bottom: 0 }
+  .guarantee p { grid-column: 1/-1; text-wrap: pretty; padding-bottom: 10px }
+  .guarantee .btn { grid-column: 1/-1; margin-block: 20px; height: 44px; width: 100% }
+  .questions { padding-top: 0 }
+  .questions h2 { margin-bottom: 26px }
+  .question h3 button { font-size: 17px; padding-block: 18px }
+  .question p { padding-bottom: 20px; max-width: 100% }
+  .end::before { height: 160%; top: -30%; right: -25%; opacity: .14 }
+  .end .wrap { text-align: center; flex-direction: column; justify-content: center; gap: 28px }
+  footer { flex-wrap: wrap; row-gap: 16px }
+  footer p { width: 100%; order: 3; font-size: 12px }
+  .socials { width: 100%; order: 2; justify-content: space-between; gap: 8px; margin: 0; border-block: 1px solid var(--line); padding-block: 5px }
+  .socials a { gap: 6px; font-size: clamp(12px,3.2vw,14px) }
+  .socials svg { width: 18px }
+  dialog input:not([type=radio]),dialog select, dialog textarea { font-size: 16px; padding-inline: 8px }
+  .method label { font-size: 13px; gap: 5px }
+  dialog .btn { height: 48px }
+}
+@media (max-width: 360px) {
+  dialog form:not([hidden]) { display: flex; flex-direction: column }
+  .location-fields { grid-template-columns: 1fr; row-gap: 12px }
+  .postal-notice { margin-top: -5px }
+  .method svg { display: none }
+  .service h3 small { font-size: 11px }
+  .service h3 small b { font-size: 12px }
+}
+
+@media (max-width: 480px) {
+  .drift-actions { gap: 12px 16px }
+  .drift-actions .btn { padding: 0 12px; height: 46px; gap: 6px; font-size: 12px }
+  .drift-actions .text-link { font-size: 12px; gap: 5px }
+}

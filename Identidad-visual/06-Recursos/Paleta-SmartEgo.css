@@ -1,0 +1,14 @@
+/* SmartEgo Reparaciones · Colores de la web en sRGB */
+:root {
+  --bg: #070808;
+  --panel: #101211;
+  --green: #22ef80;
+  --turquoise: #15d6d1;
+  --white: #fafafa;
+  --muted: #b1b5b4;
+  --line: #ffffff26;
+
+  /* Nombre y segunda línea de la variante B */
+  --smartego: linear-gradient(173deg, #10d6b7 22%, #0bc9c6 56%, #08b8d2 86%);
+  --reparaciones: #21ed7c;
+}

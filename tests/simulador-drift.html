@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" sizes="64x64" href="../src/icons/favicon.png?inline">
+  <title>Simulador de drift · SmartEgo</title>
+  <style>
+    main { min-height:100svh; width:min(1120px,91vw); margin:auto; display:grid;
+      grid-template-columns:.82fr 1.18fr; gap:6%; align-items:center; padding:36px 0 }
+    main h1 { font-size:clamp(42px,5vw,68px); white-space:normal; text-wrap:balance }
+    main p { font-size:16px; line-height:1.55; color:var(--muted) }
+    main b { color:var(--white) }
+    main .cases { display:grid; gap:10px; margin-block:26px }
+    main .cases button { border:1px solid #494d49; text-align:left; border-radius:7px; padding:14px 16px;
+      display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:15px; font-weight:700 }
+    main .cases button:is(:hover,[aria-pressed=true]) { border-color:var(--green); color:var(--green); background:#22ef8009 }
+    main .cases span { font:500 12px Plex,monospace }
+    .cases + small { display:block; font-size:13px; line-height:1.55; color:var(--muted) }
+    main .section.tester { display:block; width:100%; padding:0; border:0 }
+    main .test-intro { display:contents }
+    main .test-intro > :not(.test-header), main .test-controls .text-link { display:none }
+    main .test-header { margin:0 0 12px }
+    #panel { min-width:0 }
+    @media (max-width:860px) {
+      main { display:block; max-width:540px; padding:24px 0 }
+      main .cases { margin-block:16px }
+      main .cases button { font-size:14px }
+      #panel { margin-top:22px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div>
+      <div class="eyebrow">SmartEgo · Simulación local</div>
+      <h1>Prueba sin mando<em>.</em></h1>
+      <p>Elige una señal. Cuando los puntos se detengan, pulsa <b>Medir en reposo</b>. Compara el resultado de cada stick con los dos valores del botón elegido.</p>
+      <div class="cases" role="group" aria-label="Señales simuladas">
+        <button aria-pressed="false">Ambos centrados <span>0 % · 0 %</span></button>
+        <button aria-pressed="false">Drift izquierdo <span>20 % · 5 %</span></button>
+        <button aria-pressed="false">Drift derecho <span>5 % · 20 %</span></button>
+      </div>
+      <small>Los valores son artificiales. Esta página prueba los cálculos del comprobador. No lee mandos reales ni envía solicitudes al taller.</small>
+    </div>
+    <div id="panel"></div>
+  </main>
+  <script type="module">
+    import {createElement} from 'react'
+    import {createRoot} from 'react-dom/client'
+    import '../src/styles.css'
+    import {DriftTester} from '../src/DriftTester'
+
+    // Only the test page supplies synthetic inputs. The instrument is the site's own component.
+    let pad, frame, run = 0
+    Object.defineProperty(navigator,'getGamepads',{value:()=>pad ? [pad] : []})
+    const panel = document.getElementById('panel')
+    createRoot(panel).render(createElement(DriftTester, {request:()=>{}}))
+    const presets = [[0,0,0,0], [.12,-.16,.03,.04], [.03,.04,-.16,.12]]
+    const buttons = document.querySelectorAll('.cases button')
+    buttons.forEach((button,index)=>button.addEventListener('click',()=>{
+      cancelAnimationFrame(frame)
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+      panel.scrollIntoView({block:'nearest',behavior:'instant'})
+      pad={index:0, id:'Mando simulado · '+(++run), mapping:'standard', connected:true, axes:[0,0,0,0]}
+      window.dispatchEvent(new Event('gamepadconnected'))
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+      const start=performance.now()
+      function move(time) {
+        const t=Math.max(0,(time-start)/(reduced?500:1750))
+        if(t>=1) {
+          pad.axes=presets[index]
+          return
+        }
+        const radius=reduced?1:Math.min(1,t*5,(1-t)*5)
+        const angle=reduced?0:t*2*Math.PI
+        const x=radius*Math.cos(angle), y=radius*Math.sin(angle)
+        pad.axes=[x,y,-y,-x]
+        frame=requestAnimationFrame(move)
+      }
+      frame=requestAnimationFrame(move)
+    }))
+  </script>
+</body>
+</html>

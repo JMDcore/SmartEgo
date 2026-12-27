@@ -1,0 +1,33 @@
+# Dependencias, compilaciones y resultados de pruebas
+node_modules/
+dist/
+demo/
+test-results/
+playwright-report/
+coverage/
+docs/Simulador-drift.html
+*.log
+
+# Configuración privada y archivos del equipo
+.env
+.env.*
+!.env.example
+*.local
+*.key
+*.pem
+*.p12
+.DS_Store
+Thumbs.db
+*.zip
+
+# Material de trabajo que queda fuera de la entrega
+/Compartir SmartEgo.command
+/Proxmox/
+/Propuestas-logo/
+/Variantes-logo-A/
+/Identidad-visual/Archivo/
+/Info-Reference/*
+!/Info-Reference/Logo/
+/docs/guia-local.md
+/docs/*.png
+/docs/despieces-3d.mp4

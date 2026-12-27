@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" fill="none" stroke="#b8c5c0" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Plano de la carcasa. El alojamiento izquierdo es la referencia del despiece. -->
+  <defs>
+    <g id="shell">
+      <path d="M380 59H258l-20-9q-28-10-68-8c-29 1-51 8-66 32-41 64-88 219-86 289 1 36 11 62 34 71s47-3 63-24c19-25 45-77 72-114 9-12 21-20 38-20h155"/>
+      <path d="M380 74H256l-22-10c-38-11-97-15-119 18-40 62-85 210-85 282 0 29 7 50 21 59M21 386q22 30 55-5c36-40 84-132 121-164 18-16 46-22 60-47l38-96"/>
+      <path d="M126 54l12-20q6-10 18-11l66-1q10 0 13 10l4 18m-103-8 9-10q4-5 12-5l63-1q9 0 10 8l2 13"/>
+      <path d="M53 236q26 19 74 9t77-39m-94-22c5 21 28 39 61 39m-33 86 55-72 24-19 20-10"/>
+      <path d="M189 288q20-33 43-59l23-21q17-15 25-35l19-57M301 125l-22 58q-4 9-12 14"/>
+      <path d="M244 83a5 5 0 0 1 10 3l-5 17a5 5 0 0 1-10-3z"/>
+      <circle cx="280" cy="234" r="52"/><circle cx="280" cy="234" r="43"/><circle cx="280" cy="234" r="39"/>
+      <path d="M236 276q34 31 73 9c9-5 20-9 37-9h34"/>
+      <circle cx="77" cy="345" r="6"/><path d="M74 342l6 6m-6 0 6-6"/>
+    </g>
+    <g id="key"><path d="M-17-48q0-5 5-5h24q5 0 5 5v22L4-12q-4 4-8 0l-13-14Z"/><path d="M-7-32l7-7 7 7"/></g>
+    <g id="button"><circle r="19"/><circle r="16"/></g>
+  </defs>
+  <use href="#shell"/><use href="#shell" transform="translate(760 0) scale(-1 1)"/>
+  <path d="M262 65h236l-29 86q-4 15-22 16H313q-18-1-22-16Zm6 4h224l-27 81q-4 13-19 13H314q-14 0-19-13Z"/>
+  <path d="M363 57v-6h34v6m-57 122h80m-72 6h64m-56 6h48m-77 46h24m58 0h24" stroke-dasharray="2 5"/>
+  <circle cx="380" cy="225" r="17"/><circle cx="380" cy="225" r="14"/>
+  <g transform="translate(171 146)">
+    <circle r="68"/><circle r="62" stroke-dasharray="3 5"/>
+    <use href="#key"/><use href="#key" transform="rotate(90)"/><use href="#key" transform="rotate(180)"/><use href="#key" transform="rotate(270)"/>
+  </g>
+  <g transform="translate(589 146)">
+    <circle r="73" stroke-dasharray="3 5"/>
+    <use href="#button" x="-45"/><use href="#button" x="45"/><use href="#button" y="-45"/><use href="#button" y="45"/>
+    <path d="M-53-8h16V8h-16Zm53-47 10 18h-20Zm-7 93 14 14m-14 0L7 38"/><circle cx="45" r="9"/>
+  </g>
+  <circle cx="480" cy="234" r="30"/><circle cx="480" cy="234" r="26"/>
+  <g stroke-dasharray="12 5 2 5" opacity=".65">
+    <path d="M380 2v330M20 146h720M44 234h672M171 15v275M589 15v275M280 140v205M480 140v205"/>
+    <circle cx="280" cy="234" r="70"/>
+  </g>
+</svg>

@@ -1,0 +1,127 @@
+.brand-lockup { display: flex; align-items: center; gap: inherit }
+.mark-motion, .mark-slashes, .tool-join { opacity: 0 }
+.mark-tools, .mark-gear, .mark-wrench, .mark-driver, .mark-pad, .mark-stick, .mark-slashes {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mark-stick { transform-origin: 38% 88% }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* El enlace conserva su sitio. Solo viaja el dibujo, por encima del fondo. */
+  .brand-reveal {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: var(--bg); animation: reveal-home 1.2s both;
+  }
+  .brand.intro { position: relative; z-index: 2 }
+  .intro .brand-lockup {
+    --zoom: 2.45;
+    --center-x: calc(min(50vw - var(--edge), var(--max) / 2) - 50%);
+    --center-y: calc(50svh - var(--header) / 2);
+    pointer-events: none; animation: dock-brand 1.2s both;
+  }
+  .intro .brand-symbol {
+    position: relative;
+    animation: place-symbol .64s both;
+  }
+  .intro .mark-print { visibility: hidden; opacity: 0 }
+  .intro .mark-motion { opacity: 1 }
+  .intro .mark-slashes { animation: brand-slashes .15s both }
+  .intro .mark-wrench { --offset: -106px; --tilt: -9deg }
+  .intro .mark-driver { --offset: 106px; --tilt: 81deg }
+  .intro :is(.mark-wrench, .mark-driver) { animation: cross-tools .24s .055s both }
+  .intro .tool-join { animation: join-tools .22s .055s both }
+  .intro .mark-gear { animation: seat-gear .22s .145s var(--ease) both }
+  .intro .mark-shell { mask: url(#brand-trace) }
+  .intro #brand-trace path {
+    stroke-dasharray: 1; animation: trace-device .24s .215s var(--ease) both;
+  }
+  .intro #brand-trace path:nth-child(n+3) { animation-delay: .278s }
+  .intro .mark-pad { animation: seat-buttons .155s .337s both }
+  .intro .mark-stick { animation: seat-stick .275s .29s both }
+  .intro .brand-name {
+    position: relative; overflow: clip; overflow-clip-margin: .12em;
+    --sweep: .21s .55s cubic-bezier(.36,.03,.18,1) both;
+  }
+  .intro .brand-name > span { animation: brand-title var(--sweep) }
+  .intro .brand-name::after {
+    content: ''; position: absolute; top: .05em; left: 0; width: .21em; height: .72em;
+    transform: skewX(-33deg); background: linear-gradient(90deg, var(--green) 36%, transparent 36% 64%, var(--turquoise) 64%);
+    animation: brand-stripes var(--sweep);
+  }
+  .intro .brand-name small { animation: brand-subtitle .18s .6s var(--ease) both }
+  header[data-entry] + main .pitch { --entry: .89s }
+}
+@media (max-width: 560px), (max-height: 430px) {
+  .intro .brand-lockup { --zoom: 1.86 }
+}
+@keyframes reveal-home {
+  0%, 84% { opacity: 1 }
+  100% { opacity: 0 }
+}
+@keyframes dock-brand {
+  0%, 58% {
+    transform: translate(var(--center-x),var(--center-y)) scale(var(--zoom));
+    animation-timing-function: cubic-bezier(.58,.005,.18,1);
+  }
+  100% { transform: translate(0,0) scale(1) }
+}
+@keyframes place-symbol {
+  0% { left: 50%; transform: translateX(-50%) scale(2.42) translateY(11%) }
+  32% { left: 50%; transform: translateX(-50%) scale(2.2) translateY(11%); animation-timing-function: var(--ease) }
+  56% { left: 50%; transform: translateX(-50%) scale(1.59); animation-timing-function: cubic-bezier(.51,0,.2,1) }
+  100% { left: 0; transform: translateX(0) scale(1) }
+}
+@keyframes brand-slashes {
+  0% { opacity: 0; transform: scale(.38) }
+  36%, 53% { opacity: 1; transform: scale(1) }
+  100% { opacity: 0; transform: scale(1.27) }
+}
+@keyframes cross-tools {
+  0%, 33% { transform: translateX(var(--offset)) rotate(var(--tilt)); animation-timing-function: cubic-bezier(.6,0,.22,1.08) }
+  0% { opacity: 0; scale: .54 }
+  33% { opacity: 1; scale: 1 }
+  100% { transform: translateX(0) rotate(0) }
+}
+@keyframes join-tools {
+  0%, 72% { opacity: 1 }
+  100% { opacity: 0 }
+}
+@keyframes seat-gear {
+  from { opacity: 0; transform: rotate(-80deg) scale(.52) }
+  to { opacity: 1; transform: rotate(0) scale(1) }
+}
+@keyframes trace-device { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes seat-buttons {
+  0% { opacity: 0; transform: scale(.78) }
+  70% { opacity: 1; transform: scale(1.04) }
+  100% { transform: scale(1) }
+}
+@keyframes seat-stick {
+  0% { opacity: 0; transform: rotate(-17deg) scale(.15) }
+  44% { opacity: 1; transform: rotate(4deg) scale(1) }
+  70% { transform: rotate(-5deg) }
+  100% { transform: rotate(0) }
+}
+@keyframes brand-title {
+  from { clip-path: polygon(-20% -12%,0 -12%,-14% 112%,-20% 112%) }
+  to { clip-path: polygon(-20% -12%,116% -12%,102% 112%,-20% 112%) }
+}
+@keyframes brand-stripes {
+  from { left: -6%; opacity: 0 }
+  14%, 72% { opacity: 1 }
+  to { left: 110%; opacity: 0 }
+}
+@keyframes brand-subtitle {
+  from { opacity: 0; transform: translateY(-42%) scaleX(1.08) }
+  to { opacity: 1; transform: translateY(0) scaleX(1) }
+}
+
+/* En reposo se ve el original de las tarjetas. El vector se activa al interactuar. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .brand:not(.intro) :is(.mark-print, .mark-motion) { transition: opacity .08s .24s }
+  .brand:not(.intro):is(:hover, :focus-visible) .mark-print { opacity: 0; transition-delay: 0s }
+  .brand:not(.intro):is(:hover, :focus-visible) .mark-motion { opacity: 1; transition-delay: 0s }
+  .brand:not(.intro) :is(.mark-tools, .mark-stick) { transition: transform .32s cubic-bezier(.24,.97,.3,1.28) }
+  .brand:not(.intro):is(:hover, :focus-visible) .mark-tools { transform: rotate(-12deg) }
+  .brand:not(.intro):is(:hover, :focus-visible) .mark-stick { transform: rotate(11deg); transition-delay: .06s }
+}
