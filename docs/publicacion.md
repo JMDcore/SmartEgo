@@ -46,7 +46,6 @@ La web usa enlaces `wa.me` y `mailto:`. El cliente envía desde su aplicación. 
 - [ ] Confirmar la recepción de una solicitud de prueba en el WhatsApp y el correo del taller.
 - [ ] Validar el [catálogo, los importes mínimos y el plazo de 24–48 h](contenido.md).
 - [ ] Concretar cobertura y duración de la garantía, condiciones del diagnóstico, dirección, horario y envíos.
-- [ ] Revisar con el titular los textos legales y de privacidad e incorporarlos a la web.
 - [ ] Revisar la portada en móvil y escritorio, los perfiles sociales y las imágenes ilustrativas.
 - [ ] Hacer una [prueba con un mando físico](mando.md) y comprobar el formulario desde un móvil.
 - [ ] Asegurar la titularidad y el acceso del taller al dominio, alojamiento y código. Si el repositorio pasa a privado, comprobar que el taller puede acceder.
