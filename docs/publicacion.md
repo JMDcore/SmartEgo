@@ -205,6 +205,7 @@ Mantén el mini-PC encendido y conectado. Los visitantes entran con su navegador
 
 - [ ] Con el móvil **sin wifi**, abre `https://example.com` y `https://www.example.com` usando tu dominio. Comprueba que cargan sin avisos y que `http://` lleva a `https://`.
 - [ ] Revisa el menú, las fotos, los servicios y el despiece 3D en móvil y ordenador. [Prueba del mando](mando.md).
+- [ ] Baja a **Dónde estamos**. Comprueba que el plano y **Ver en Google Maps** abren el mismo punto aproximado en Los Llanos de Aridane.
 - [ ] Pulsa **Pedir diagnóstico gratis** con datos de prueba. Comprueba que WhatsApp y correo preparan el mensaje con los destinatarios correctos. Puedes cerrar ambos borradores sin enviarlos.
 - [ ] Al cerrar la terminal, vuelve a visitar la web. En el siguiente reinicio del equipo, confirma que los servicios arrancan solos.
 
@@ -221,7 +222,15 @@ Si ya tienes un panel de alojamiento, Nginx, Apache o Caddy escuchando en los pu
 
 ## Actualizar la web
 
-Estas instrucciones suponen la instalación de Caddy del [paso 3](#3-instalar-el-servidor-web-y-copiar-la-página). Cada versión se guarda en una carpeta diferente. El enlace `/srv/smartego/actual` decide cuál se sirve. No hace falta volver a configurar el dominio ni el túnel.
+Si el alojamiento publica automáticamente desde `main`, comprueba el resultado del despliegue en su panel y [revisa la web](#5-comprobar-la-web). Para una instalación manual, guarda una copia de la versión que está en uso.
+
+**Descarga los cambios** en el ordenador donde compilas. Si clonaste el repositorio, abre la carpeta del proyecto y ejecuta `git status`. Si estás en `main`, sigues a `origin/main` y no hay cambios locales, ejecuta `git pull --ff-only`. Si has hecho cambios propios, revísalos y guárdalos antes de actualizar. Si usaste un ZIP, descarga la última versión de `main` y extráela en una carpeta nueva.
+
+**Vuelve a [compilar y probar](#compilar-y-probar)** con los contactos y ajustes de tu instalación. Publica el contenido de la nueva carpeta `dist/` con el mismo método que usaste la primera vez. Si utilizas un panel u otro servidor, consulta [Servidor en uso](#servidor-en-uso).
+
+### Cambiar de versión con Caddy
+
+Si seguiste el [paso 3](#3-instalar-el-servidor-web-y-copiar-la-página), cada versión se guarda en una carpeta diferente. El enlace `/srv/smartego/actual` decide cuál se sirve. No hace falta volver a configurar el dominio ni el túnel.
 
 **En tu ordenador**, abre la carpeta que contiene `dist/` después de compilar. Sustituye el usuario y la IP. Elige un nombre distinto en cada actualización y úsalo en ambos bloques. Aquí usaremos `web-02`.
 

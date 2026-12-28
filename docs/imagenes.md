@@ -1,4 +1,4 @@
-# Fotografías de SmartEgo
+# Imágenes de SmartEgo
 
 La portada y los servicios usan fotografías de terceros bajo la [licencia de Unsplash](https://unsplash.com/license). Son imágenes ilustrativas y no documentan trabajos realizados por SmartEgo. Los archivos WebP están en `src/images/` y también se incluyen en la demo sin conexión.
 
@@ -13,6 +13,12 @@ La portada y los servicios usan fotografías de terceros bajo la [licencia de Un
 | Interior de una torre de PC | `pc.webp` | [Đào Hiếu](https://unsplash.com/photos/ns-SfUrMUw4) |
 
 Para cambiar las fotos de portada hay que actualizar las descripciones y las coordenadas de los puntos en `src/content.ts`. En escritorio la foto del mando se gira 180 grados y las coordenadas corresponden a esa vista. En pantallas de hasta 760 px de ancho, `src/styles.css` muestra la foto en su orientación original, con los botones a la izquierda y la cruceta a la derecha. Los puntos se sitúan en las mismas piezas invirtiendo ambas coordenadas y las guías salen hacia la derecha.
+
+## Plano del taller
+
+El [plano de Los Llanos de Aridane](../src/images/los-llanos.svg) y el trazado de la avenida Enrique Mederos se han dibujado con datos de [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Conserva el enlace de atribución visible junto al plano.
+
+El plano es un dibujo local de la zona. La web abre Google Maps al pulsar el dibujo o el botón. Para desplazar el marcador dentro del mismo encuadre, edita las coordenadas de [src/contacto.json](../src/contacto.json) y comprueba el resultado en móvil y escritorio. Si cambia la calle, actualiza también el dibujo y los rótulos.
 
 ## Modelos y marca
 

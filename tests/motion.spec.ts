@@ -2,6 +2,22 @@ import { test, expect, type Page } from '@playwright/test'
 
 test.use({reducedMotion: 'no-preference'})
 
+test('el mapa traza la avenida y muestra el marcador al llegar al plano', async ({page}) => {
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('/')
+  const map = page.locator('.workshop-map')
+  const pin = map.locator('.map-pin')
+  await expect(pin).toHaveCSS('animation-name', 'none')
+  await map.evaluate(el => el.scrollIntoView({behavior: 'instant', block: 'center'}))
+  await expect(map.locator('.map-avenue')).toHaveCSS('animation-name', 'trace-avenue')
+  await expect(pin).toHaveCSS('animation-name', 'drop-pin')
+  await expect(map.locator('.map-point')).toHaveCSS('opacity', '1')
+  await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}))
+  await expect(map).not.toBeInViewport()
+  await map.evaluate(el => el.scrollIntoView({behavior: 'instant', block: 'center'}))
+  await expect(map.locator('.map-point')).toHaveCSS('opacity', '1')
+})
+
 test.describe('Carrusel de portada en móvil', () => {
   test.use({viewport:{width:390,height:844}, isMobile:true, hasTouch:true})
 

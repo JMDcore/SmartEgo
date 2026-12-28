@@ -7,6 +7,7 @@ import { Header, Hero } from './Hero'
 import { SocialLinks } from './SocialLinks'
 import { Diagnosis } from './Diagnosis'
 import { WarrantyArt, WorkshopArt } from './WorkshopArt'
+import { WorkshopLocation } from './WorkshopLocation'
 import { DriftTester } from './DriftTester'
 import { Joystick } from './Joystick'
 import { questions, services, steps, type Device, type Service, type RequestDiagnosis } from './content'
@@ -148,7 +149,7 @@ function App() {
         }
       })
     }, {rootMargin:'0px 0px -3% 0px'})
-    document.querySelectorAll('.section, .step').forEach(section => observer.observe(section))
+    document.querySelectorAll('.section, .step, .workshop-map').forEach(section => observer.observe(section))
     return () => observer.disconnect()
   }, [])
 
@@ -168,6 +169,7 @@ function App() {
           <button className="btn" onClick={() => request()}>Pedir diagnóstico gratis <ArrowUpRight size={21}/></button>
         </div>
       </section>
+      <WorkshopLocation />
     </main>
     <footer className="wrap"><Brand badge /><p>© {new Date().getFullYear()} SmartEgo Reparaciones</p>
       <SocialLinks/>

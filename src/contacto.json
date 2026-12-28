@@ -1,4 +1,10 @@
 {
   "whatsapp": "34661018140",
-  "email": "smartegoreparaciones@gmail.com"
+  "email": "smartegoreparaciones@gmail.com",
+  "ubicacion": {
+    "zona": "Zona de la avenida Enrique Mederos",
+    "localidad": "38760 Los Llanos de Aridane, La Palma",
+    "latitud": 28.659868,
+    "longitud": -17.915386
+  }
 }

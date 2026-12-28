@@ -324,6 +324,33 @@ test('la garantía y los perfiles del taller están disponibles en móvil y escr
   }
 })
 
+test('el mapa y el botón abren la misma ubicación aproximada del taller', async ({page}) => {
+  await page.goto('/#ubicacion')
+  const section = page.getByRole('region', {name: /Dónde estamos/})
+  await expect(section.getByText('Ubicación aproximada')).toBeVisible()
+  await expect(section.locator('address')).toContainText('38760 Los Llanos de Aridane, La Palma')
+  const links = section.getByRole('link', {name: /Google Maps/})
+  await expect(links).toHaveCount(2)
+  for (const link of await links.all()) {
+    await expect(link).toHaveAttribute('href', 'https://www.google.com/maps/search/?api=1&query=28.659868%2C-17.915386')
+    await expect(link).toHaveAttribute('target', '_blank')
+    await expect(link).toHaveAttribute('rel', /noopener/)
+  }
+  const credits = section.getByRole('link', {name: /OpenStreetMap/})
+  await expect(credits).toHaveAttribute('href', 'https://www.openstreetmap.org/copyright')
+  await section.locator('img').evaluate((img: HTMLImageElement) => img.decode())
+  await expect(section.locator('.map-pin')).toHaveCSS('animation-name', 'none')
+  for (const width of [320,390,760,768,1440,1980]) {
+    await page.setViewportSize({width,height:840})
+    await section.scrollIntoViewIfNeeded()
+    // El SVG puede quedar en coordenadas fraccionarias al escalarse.
+    await expect(section.locator('.map-pin')).toBeInViewport({ratio:0.999})
+    await links.first().click({trial:true})
+    await links.last().click({trial:true})
+    await credits.click({trial:true})
+  }
+})
+
 test('la cabecera usa el símbolo sin letras y los iconos cargan en sus tamaños previstos', async ({page}) => {
   await page.goto('/')
   const brand = page.getByRole('banner').getByRole('link', {name:'SmartEgo Reparaciones, inicio'})

@@ -1,0 +1,85 @@
+#ubicacion { overflow: hidden; background: var(--bg); isolation: isolate; border-bottom: 1px solid var(--line) }
+#ubicacion .wrap { position: relative }
+.workshop-address {
+  position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center;
+  align-items: flex-start; min-height: clamp(300px,25.25vw,400px); padding-block: 44px; width: fit-content;
+}
+.workshop-address h2 { font-size: clamp(38px,3.8vw,63px); margin: .3em 0 .36em -.03em }
+.workshop-address address {
+  font-size: clamp(16px,1.28vw,20px); line-height: 1.55; font-style: normal;
+  font-weight: 625; color: #e3e7e5; letter-spacing: -.01em;
+}
+.workshop-address address span { color: var(--muted); font-size: .92em; font-weight: 500 }
+.workshop-address .to-maps {
+  height: clamp(46px,3.6vw,55px); padding-inline: 19px; gap: 11px;
+  font-size: clamp(14px,1.04vw,16px); margin-top: 24px;
+}
+.to-maps svg:first-child { color: var(--green); stroke-width: 2 }
+.to-maps svg:last-child { margin-left: 5px }
+.to-maps:is(:hover,:focus-visible) { border-color: var(--green) }
+
+.workshop-map { position: absolute; inset: 0 calc((min(100vw,1980px) - 100%)/-2) 0 24%; overflow: hidden }
+.map-drawing {
+  position: absolute; inset: 0; overflow: hidden;
+  mask-image: linear-gradient(to right,transparent 9%,black 40%,black 89%,#000a);
+}
+.map-drawing:focus-visible, .map-credits:focus-visible { outline-offset: -3px }
+.map-art { position: absolute; width: max(100%,920px); left: 54%; top: min(52%,196px); transform: translate(-50%,-50%) }
+.map-art img { width: 100%; height: auto }
+.map-art svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.map-art text {
+  paint-order: stroke; stroke: #0a1010; stroke-width: 3.8; stroke-linejoin: round;
+  fill: #a5afae; font-weight: 550; letter-spacing: .015em; text-anchor: middle;
+}
+.map-art .map-label { font-size: 16px; font-weight: 760; fill: #7cf4b4 }
+.map-pin { filter: drop-shadow(0 3px 4px #0009) }
+.map-drawing::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg,#0708084d,transparent 30%,transparent 72%,#07080870);
+}
+.map-credits {
+  position: absolute; bottom: 0; right: 0; color: #c7cfcd;
+  font-size: 11px; background: #070808b8; padding: 4px 8px;
+}
+.map-credits:hover { text-decoration: underline }
+
+@media (min-width: 1980px) {
+  .map-drawing { mask-image: linear-gradient(to right,transparent 10%,black 42%,black 80%,transparent) }
+}
+@media (max-width: 980px) {
+  .map-tanausu { display: none }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .workshop-map { left: 32% }
+  .map-art { left: min(63%,100% - 210px) }
+  .map-drawing { mask-image: linear-gradient(to right,transparent 9%,black 50%,black 93%,#000b) }
+}
+@media (max-width: 760px) {
+  .workshop-address { width: 100%; margin-inline: auto; max-width: 500px; min-height: 0; padding: 37px 0 0 }
+  .workshop-address h2 { font-size: clamp(32px,9vw,45px); margin: .34em 0 .4em }
+  .workshop-address address { font-size: clamp(14.5px,4vw,16px) }
+  .workshop-address .to-maps { margin-top: 18px; gap: 10px; font-size: 14px; height: 46px; padding-inline: 16px }
+  .workshop-map { position: relative; inset: auto; height: clamp(226px,57vw,270px); margin: 12px calc((100% - 100vw)/2) 0 }
+  .map-art { width: max(106%,710px); top: 51%; left: 47% }
+  .map-art text { font-size: clamp(14.5px,2.1vw,15px) }
+  .map-art .map-label { font-size: 18px }
+  .map-drawing { mask-image: linear-gradient(180deg,transparent,black 25%) }
+  .map-credits { font-size: 10px }
+}
+@media (max-width: 363px) {
+  .map-fleming { display: none }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .workshop-map:not(.visible) :is(.map-avenue,.map-point) { opacity: 0 }
+  .workshop-map.visible .map-avenue { animation: trace-avenue 1.15s var(--ease) both }
+  .workshop-map.visible .map-point { animation: mark-location .48s .52s var(--ease) both }
+  .workshop-map.visible .map-pin { animation: drop-pin .6s .5s var(--ease) both; transition: transform .28s var(--ease) }
+  @keyframes trace-avenue { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+  @keyframes mark-location { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes drop-pin { 0% { translate: 0 -20px } 67% { translate: 0 2px } 100% { translate: 0 0 } }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .map-drawing:is(:hover,:focus-visible) .map-pin,
+  #ubicacion:has(.to-maps:is(:hover,:focus-visible)) .map-pin { transform: translateY(-4px) }
+}

@@ -35,12 +35,14 @@ Una familia cerrada muestra el menor precio numérico de sus dispositivos. Por e
 - Las 24–48 horas se presentan como una media. El plazo depende del fallo y de la disponibilidad de piezas.
 - El texto aprobado es «Garantía en todas las reparaciones». Consulta al taller antes de añadir una duración o cambiar la cobertura.
 - El formulario ofrece entrega en taller o por correo postal. Antes del envío, el cliente espera a recibir los datos del taller.
+- «Dónde estamos» muestra la zona de la avenida Enrique Mederos, en Los Llanos de Aridane. La ubicación es aproximada. El taller confirma la dirección para los envíos.
 
 ## Dónde cambiar cada texto
 
 - [src/content.ts](../src/content.ts) contiene categorías, dispositivos, navegación, ventajas, pasos, preguntas y puntos de las fotos.
 - [src/Hero.tsx](../src/Hero.tsx) contiene el titular y la presentación. [src/main.tsx](../src/main.tsx) contiene los títulos de secciones, garantía y cierre.
 - [src/Diagnosis.tsx](../src/Diagnosis.tsx) genera el asunto, el mensaje y los enlaces de WhatsApp y correo. [src/SocialLinks.tsx](../src/SocialLinks.tsx) contiene los tres perfiles.
+- [src/contacto.json](../src/contacto.json) contiene la zona, la localidad y las coordenadas del taller. [src/WorkshopLocation.tsx](../src/WorkshopLocation.tsx) sitúa el marcador en el plano y genera el enlace de Google Maps.
 - [index.html](../index.html) define el título de la pestaña, la descripción y los iconos.
 
 Al aprobar un cambio, actualiza el texto, los ejemplos y las pruebas que expresan la decisión anterior. Comprueba también las [piezas para redes](../Identidad-visual/), que son archivos independientes.
